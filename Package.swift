@@ -14,10 +14,14 @@ let package = Package(
             name: "NoiseKit",
             targets: ["NoiseKit"]
         ),
+        .library(
+            name: "InterpolationKit",
+            targets: ["InterpolationKit"]
+        ),
     ],
     targets: [
         .target(
-            name: "RandomKit"
+            name: "RandomKit",
         ),
         .testTarget(
             name: "RandomKitTests",
@@ -25,11 +29,19 @@ let package = Package(
         ),
 
         .target(
-            name: "NoiseKit"
+            name: "NoiseKit",
         ),
         .testTarget(
             name: "NoiseKitTests",
             dependencies: ["NoiseKit"],
+        ),
+
+        .target(
+            name: "InterpolationKit",
+        ),
+        .testTarget(
+            name: "InterpolationKitTests",
+            dependencies: ["InterpolationKit"],
         ),
     ],
     swiftLanguageModes: [.v6]

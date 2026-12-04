@@ -1,9 +1,9 @@
 RandomKit
 =========
 
-Deterministic random number generation and procedural noise utilities for Swift.
+Deterministic random number generation, procedural noise, and interpolation utilities for Swift.
 
-RandomKit provides seeded, reproducible `RandomNumberGenerator` implementations built for Swift 6 (`Sendable` by default), alongside a companion `NoiseKit` module for composable procedural noise.
+RandomKit provides seeded, reproducible `RandomNumberGenerator` implementations built for Swift 6 (`Sendable` by default), alongside companion `NoiseKit` and `InterpolationKit` modules for composable procedural noise and interpolation.
 
 ## Modules
 
@@ -18,6 +18,10 @@ RandomKit provides seeded, reproducible `RandomNumberGenerator` implementations 
   - `FractalNoise` — Multi-octave fractal Brownian motion modifier (`fractal(octaves:lacunarity:gain:)`)
   - `MappedNoise` — Value-transforming modifier (`map(_:)`)
   - `SummedNoise` — Additive combination of two `Noise` sources (`+`)
+- **`InterpolationKit`** — Interpolation functions and piecewise splines (`Sendable`):
+  - `Interpolation` — Stateless interpolation helpers (`linear(from:to:at:)`) ([reference](https://paulbourke.net/miscellaneous/interpolation/))
+  - `Spline` — Core protocol for `Sendable` 1D spline curves (`get(_:)`)
+  - `LinearSpline` — Piecewise linear spline defined by `(x, y)` control points
 
 ## Requirements
 
@@ -41,6 +45,7 @@ Then add the libraries you need to your target's dependencies:
     dependencies: [
         .product(name: "RandomKit", package: "RandomKit"),
         .product(name: "NoiseKit", package: "RandomKit"),
+        .product(name: "InterpolationKit", package: "RandomKit"),
     ]
 ),
 ```
@@ -89,6 +94,23 @@ let terrain = base.fractal(octaves: 3).scaled(by: 0.01).map { $0 * $0 }.amplifie
     + detail.fractal(octaves: 3).scaled(by: 0.05).amplified(by: 8)
 
 let height = terrain.get(10, 0, 25)
+```
+
+### Interpolation & Splines (`InterpolationKit`)
+
+Use `Interpolation` for direct interpolation between values, or `LinearSpline` to evaluate a piecewise linear curve across `(x, y)` control points:
+
+```swift
+import InterpolationKit
+
+let mid = Interpolation.linear(from: 10, to: 20, at: 0.25) // 12.5
+
+let spline = LinearSpline(points: [
+    (0, 2),
+    (10, 20),
+    (20, 30),
+])
+let y = spline.get(5) // 11.0
 ```
 
 ## Licence
