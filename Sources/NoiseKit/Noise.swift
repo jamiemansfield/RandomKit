@@ -11,6 +11,12 @@ extension Noise {
         AmplifiedNoise(self, amplitude: amplitude)
     }
 
+    public func map(
+        _ transform: @escaping @Sendable (Double) -> Double
+    ) -> MappedNoise<Self> {
+        MappedNoise(self, transform: transform)
+    }
+
     public static func + <Right: Noise>(lhs: Self, rhs: Right) -> SummedNoise<Self, Right> {
         SummedNoise(lhs, rhs)
     }
