@@ -11,6 +11,14 @@ extension Noise {
         AmplifiedNoise(self, amplitude: amplitude)
     }
 
+    public func fractal(
+        octaves: Int,
+        lacunarity: Double = 2.0,
+        gain: Double = 0.5,
+    ) -> FractalNoise<Self> {
+        FractalNoise(self, octaves: octaves, lacunarity: lacunarity, gain: gain)
+    }
+
     public func map(
         _ transform: @escaping @Sendable (Double) -> Double
     ) -> MappedNoise<Self> {
