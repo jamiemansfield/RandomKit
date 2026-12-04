@@ -1,5 +1,5 @@
 /// Reference: https://cs.nyu.edu/~perlin/noise/
-public struct PerlinNoise: Sendable {
+public struct PerlinNoise: Noise {
     private static let originalPermutation: [Int] = [
         151, 160, 137, 91, 90, 15, 131, 13, 201, 95, 96, 53, 194, 233, 7, 225, 140,
         36, 103, 30, 69, 142, 8, 99, 37, 240, 21, 10, 23, 190, 6, 148, 247, 120, 234,
