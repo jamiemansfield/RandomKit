@@ -13,7 +13,8 @@ RandomKit provides seeded, reproducible `RandomNumberGenerator` implementations 
 - **`NoiseKit`** — Composable 3D procedural noise utilities (`Sendable`):
   - `Noise` — Core protocol for `Sendable` 3D noise sources (`get(_:_:_:)`)
   - `PerlinNoise` — 3D improved Perlin noise, supporting both Ken Perlin's original permutation table and custom seeded generators ([reference](https://cs.nyu.edu/~perlin/noise/))
-  - `ScaledNoise` — Coordinate-scaling wrapper (`scaled(by:)`)
+  - `ScaledNoise` — Coordinate-scaling modifier (`scaled(by:)`)
+  - `AmplifiedNoise` — Output-scaling modifier (`amplified(by:)`)
 
 ## Requirements
 
@@ -66,7 +67,7 @@ let value = splitMix.next()
 
 ### Procedural Noise (`NoiseKit`)
 
-Use `PerlinNoise()` for Ken Perlin's default permutation table, or `PerlinNoise(using:)` with any `RandomNumberGenerator` for deterministic seeded noise. Modifiers like `scaled(by:)` compose cleanly on top of any `Noise` source:
+Use `PerlinNoise()` for Ken Perlin's default permutation table, or `PerlinNoise(using:)` with any `RandomNumberGenerator` for deterministic seeded noise. Modifiers like `scaled(by:)` and `amplified(by:)` compose cleanly on top of any `Noise` source:
 
 ```swift
 import NoiseKit
@@ -76,10 +77,11 @@ import RandomKit
 let noise = PerlinNoise()
 let value = noise.get(0.1, 0.2, 0.3)
 
-// Seeded and coordinate-scaled noise
+// Seeded noise with coordinate and amplitude scaling
 var rng = Xoshiro256PlusPlus(seed: 42)
 let terrain = PerlinNoise(using: &rng)
     .scaled(by: 0.01)
+    .amplified(by: 64)
 
 let height = terrain.get(10, 0, 25)
 ```

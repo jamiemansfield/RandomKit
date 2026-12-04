@@ -6,4 +6,8 @@ extension Noise {
     public func scaled(by scale: Double) -> ScaledNoise<Self> {
         ScaledNoise(self, scale: scale)
     }
+
+    public func amplified(by amplitude: Double) -> AmplifiedNoise<Self> {
+        AmplifiedNoise(self, amplitude: amplitude)
+    }
 }
