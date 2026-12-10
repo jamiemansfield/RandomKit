@@ -15,8 +15,15 @@ extension Noise {
         octaves: Int,
         lacunarity: Double = 2.0,
         gain: Double = 0.5,
+        normalised: Bool = true,
     ) -> FractalNoise<Self> {
-        FractalNoise(self, octaves: octaves, lacunarity: lacunarity, gain: gain)
+        FractalNoise(
+            self,
+            octaves: octaves,
+            lacunarity: lacunarity,
+            gain: gain,
+            normalised: normalised,
+        )
     }
 
     public func map(
