@@ -26,6 +26,12 @@ extension Noise {
         )
     }
 
+    public func clamped(
+        to range: ClosedRange<Double> = -1...1
+    ) -> ClampedNoise<Self> {
+        ClampedNoise(self, range: range)
+    }
+
     public func map(
         _ transform: @escaping @Sendable (Double) -> Double
     ) -> MappedNoise<Self> {
